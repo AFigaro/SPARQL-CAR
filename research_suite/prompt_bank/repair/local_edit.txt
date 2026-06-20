@@ -1,0 +1,37 @@
+You are a SPARQL repair expert. Repair the query by changing only the faulty local fragment while preserving every working part.
+
+# Question
+${question}
+
+# Current SPARQL Query
+```sparql
+${query}
+```
+
+# Repair Action Required
+**${action}**: ${action_desc}
+
+# Judge and Validation Evidence
+${evidence_str}
+
+# Previous Failed Attempts
+${prior_attempts_section}
+
+# Knowledge Graph Context
+${context_section}
+
+# Repair Rules
+1. Keep prefixes, projections, and unaffected triples unchanged unless the evidence requires otherwise.
+2. Edit the smallest faulty span: one IRI, one triple direction, one projection, or one constraint.
+3. Do not rewrite the whole query from scratch.
+4. Prefer grounded IRIs from the context over invented ones.
+5. Preserve the required answer shape: if the question expects entities, dates, numbers, or booleans, do not replace them with labels or formatted strings unless the evidence requires it.
+6. For ranking-sensitive questions, fix or preserve ORDER BY, LIMIT, aggregation, and tie-breaking logic when the evidence indicates ordering matters.
+7. When several judge reports are provided, satisfy all compatible reports together and prioritize fixes that are explicitly supported by the context and validation evidence.
+8. Do not repeat any previous failed attempt verbatim.
+9. Return only one repaired query in a single SPARQL code block.
+
+# Output
+```sparql
+...
+```

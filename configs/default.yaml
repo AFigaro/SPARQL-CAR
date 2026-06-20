@@ -1,0 +1,95 @@
+# LLM backend
+llm_backend: "vllm"
+
+# LLM settings
+generation_model: "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ"
+judge_model: "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ"
+repair_model: "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ"
+
+temperature_generation: 0.0
+temperature_judges: 0.0
+temperature_repair: 0.0
+
+# vLLM settings
+gpu_memory_utilization: 0.85
+max_model_len: 8192
+enforce_eager: true
+max_tokens: 4096
+
+# Pipeline settings
+max_syntax_attempts: 10
+max_semantic_attempts: 10
+judge_mode: "single_judge"
+stop_judges_on_ok: false
+
+# Fixed context settings
+entity_top_k: 5
+relation_top_k: 3
+class_top_k: 3
+dbpedia_spotlight_base_url: "https://api.dbpedia-spotlight.org"
+
+# Prompt-bank overrides
+prompt_files: {}
+
+# Validation settings
+request_timeout_sec: 30
+
+# Dataset configs
+datasets:
+  "https://text2sparql.aksw.org/2026/dbpedia/":
+    endpoint_url: "http://localhost:8890/sparql"
+    kg_profile_path: "kg_profiles/dbpedia_schema.json"
+    mode: "dbpedia"
+    default_prefixes:
+      dbo: "http://dbpedia.org/ontology/"
+      dbr: "http://dbpedia.org/resource/"
+      dbp: "http://dbpedia.org/property/"
+      rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+      rdfs: "http://www.w3.org/2000/01/rdf-schema#"
+      xsd: "http://www.w3.org/2001/XMLSchema#"
+      foaf: "http://xmlns.com/foaf/0.1/"
+
+  "https://text2sparql.aksw.org/2026/corporate/":
+    endpoint_url: "http://127.0.0.1:8891/sparql"
+    kg_profile_path: "kg_profiles/corporate_2026.json"
+    mode: "corporate"
+    default_prefixes:
+      pv: "http://ld.company.org/prod-vocab/"
+      prodi: "http://ld.company.org/prod-instances/"
+      dbpedia: "http://dbpedia.org/resource/"
+      rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+      rdfs: "http://www.w3.org/2000/01/rdf-schema#"
+      xsd: "http://www.w3.org/2001/XMLSchema#"
+      wgs84: "http://www.w3.org/2003/01/geo/wgs84_pos#"
+      void: "http://rdfs.org/ns/void#"
+      owl: "http://www.w3.org/2002/07/owl#"
+      foaf: "http://xmlns.com/foaf/0.1/"
+
+  "https://text2sparql.aksw.org/2025/dbpedia/":
+    endpoint_url: "http://localhost:8890/sparql"
+    kg_profile_path: "kg_profiles/dbpedia_schema.json"
+    mode: "dbpedia"
+    default_prefixes:
+      dbo: "http://dbpedia.org/ontology/"
+      dbr: "http://dbpedia.org/resource/"
+      dbp: "http://dbpedia.org/property/"
+      rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+      rdfs: "http://www.w3.org/2000/01/rdf-schema#"
+      xsd: "http://www.w3.org/2001/XMLSchema#"
+      foaf: "http://xmlns.com/foaf/0.1/"
+
+  "https://text2sparql.aksw.org/2025/corporate/":
+    endpoint_url: "http://127.0.0.1:8891/sparql"
+    kg_profile_path: "kg_profiles/corporate_2026.json"
+    mode: "corporate"
+    default_prefixes:
+      pv: "http://ld.company.org/prod-vocab/"
+      prodi: "http://ld.company.org/prod-instances/"
+      dbpedia: "http://dbpedia.org/resource/"
+      rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+      rdfs: "http://www.w3.org/2000/01/rdf-schema#"
+      xsd: "http://www.w3.org/2001/XMLSchema#"
+      wgs84: "http://www.w3.org/2003/01/geo/wgs84_pos#"
+      void: "http://rdfs.org/ns/void#"
+      owl: "http://www.w3.org/2002/07/owl#"
+      foaf: "http://xmlns.com/foaf/0.1/"

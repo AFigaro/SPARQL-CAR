@@ -1,0 +1,26 @@
+llm_backend: "vllm"
+generation_model: "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ"
+judge_model: "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ"
+repair_model: "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ"
+
+temperature_generation: 0.0
+temperature_judges: 0.0
+temperature_repair: 0.0
+
+gpu_memory_utilization: 0.85
+max_model_len: 8192
+enforce_eager: true
+
+judge_mode: "sequential_judges"
+stop_judges_on_ok: false
+max_syntax_attempts: 10
+max_semantic_attempts: 10
+
+prompt_files:
+  generation: "research_suite/prompt_bank_variants/qwen32b_fewshot/generation/base.txt"
+  general_semantic_expert: "research_suite/prompt_bank_variants/qwen32b_fewshot/judges/general/base.txt"
+  grounding_expert: "research_suite/prompt_bank_variants/qwen32b_fewshot/judges/grounding/base.txt"
+  structure_expert: "research_suite/prompt_bank_variants/qwen32b_fewshot/judges/structure/base.txt"
+  constraint_expert: "research_suite/prompt_bank_variants/qwen32b_fewshot/judges/constraint/base.txt"
+  syntax_repair: "research_suite/prompt_bank_variants/qwen32b_fewshot/repair/syntax_fix.txt"
+  repair: "research_suite/prompt_bank_variants/qwen32b_fewshot/repair/local_edit.txt"

@@ -1,0 +1,300 @@
+dataset_id: "https://text2sparql.aksw.org/2026/corporate/"
+name: "corporate_2026_sanity"
+description: >
+  Small hand-written sanity benchmark for the 2026 corporate KG.
+  Intended for local readiness checks only; not an official challenge evaluation set.
+samples:
+  - id: corp_001
+    language: en
+    question: "How many departments are there?"
+    expected_answers: ["6"]
+    gold_query: |
+      PREFIX pv: <http://ld.company.org/prod-vocab/>
+      SELECT (COUNT(DISTINCT ?dept) AS ?result)
+      WHERE {
+        ?dept a pv:Department .
+      }
+
+  - id: corp_002
+    language: en
+    question: "Which departments are there?"
+    expected_answers:
+      - "Data Services"
+      - "Engineering"
+      - "Marketing"
+      - "Procurement"
+      - "Product Management"
+      - "Production"
+    gold_query: |
+      PREFIX pv: <http://ld.company.org/prod-vocab/>
+      PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+      SELECT DISTINCT ?result
+      WHERE {
+        ?dept a pv:Department ;
+              rdfs:label ?result .
+      }
+
+  - id: corp_003
+    language: en
+    question: "In which department is Baldwin Dirksen?"
+    expected_answers: ["Marketing"]
+    gold_query: |
+      PREFIX pv: <http://ld.company.org/prod-vocab/>
+      PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+      SELECT DISTINCT ?result
+      WHERE {
+        ?emp a pv:Employee ;
+             pv:name "Baldwin Dirksen" ;
+             pv:memberOf ?dept .
+        ?dept rdfs:label ?result .
+      }
+
+  - id: corp_004
+    language: en
+    question: "What is the telephone number of Baldwin Dirksen?"
+    expected_answers: ["+49-6200-33069465"]
+    gold_query: |
+      PREFIX pv: <http://ld.company.org/prod-vocab/>
+      SELECT DISTINCT ?result
+      WHERE {
+        ?emp a pv:Employee ;
+             pv:name "Baldwin Dirksen" ;
+             pv:phone ?result .
+      }
+
+  - id: corp_005
+    language: en
+    question: "Who is the manager of Heinrich Hoch?"
+    expected_answers: ["Waldtraud Kuttner"]
+    gold_query: |
+      PREFIX pv: <http://ld.company.org/prod-vocab/>
+      SELECT DISTINCT ?result
+      WHERE {
+        ?emp a pv:Employee ;
+             pv:name "Heinrich Hoch" ;
+             pv:hasManager ?mgr .
+        ?mgr pv:name ?result .
+      }
+
+  - id: corp_006
+    language: en
+    question: "How many employees work in Procurement?"
+    expected_answers: ["8"]
+    gold_query: |
+      PREFIX pv: <http://ld.company.org/prod-vocab/>
+      PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+      SELECT (COUNT(DISTINCT ?emp) AS ?result)
+      WHERE {
+        ?emp a pv:Employee ;
+             pv:memberOf ?dept .
+        ?dept a pv:Department ;
+              rdfs:label "Procurement" .
+      }
+
+  - id: corp_007
+    language: en
+    question: "Which employees work in Procurement?"
+    expected_answers:
+      - "Elisabeth Harman"
+      - "Erhard Fried"
+      - "Heinrich Hoch"
+      - "Herr Burgh Eichel"
+      - "Kristen Bauers"
+      - "Lili Geier"
+      - "Miles Amsel"
+      - "Minnie Kuehn"
+    gold_query: |
+      PREFIX pv: <http://ld.company.org/prod-vocab/>
+      PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+      SELECT DISTINCT ?result
+      WHERE {
+        ?emp a pv:Employee ;
+             pv:name ?result ;
+             pv:memberOf ?dept .
+        ?dept a pv:Department ;
+              rdfs:label "Procurement" .
+      }
+
+  - id: corp_008
+    language: en
+    question: "Who manages the Product Management department?"
+    expected_answers: ["Franz Kornhaeusel"]
+    gold_query: |
+      PREFIX pv: <http://ld.company.org/prod-vocab/>
+      PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+      SELECT DISTINCT ?result
+      WHERE {
+        ?mgr a pv:Manager ;
+             pv:name ?result ;
+             pv:memberOf ?dept .
+        ?dept a pv:Department ;
+              rdfs:label "Product Management" .
+      }
+
+  - id: corp_009
+    language: en
+    question: "Which services cost more than 1000 EUR?"
+    expected_answers:
+      - "Component Confabulation"
+      - "Enterprise Navigation"
+      - "Industry-Grade Hacking"
+      - "Involuntary Service"
+      - "IoT Data Marketing"
+      - "Manual Inspection"
+      - "Sensor Adjustment"
+    gold_query: |
+      PREFIX pv: <http://ld.company.org/prod-vocab/>
+      PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+      SELECT DISTINCT ?result
+      WHERE {
+        ?service a pv:Service ;
+                 pv:name ?result ;
+                 pv:price ?price .
+        ?price pv:amount ?amount .
+        FILTER(xsd:decimal(?amount) > 1000)
+      }
+
+  - id: corp_010
+    language: en
+    question: "What is the most expensive service?"
+    expected_answers: ["Manual Inspection"]
+    gold_query: |
+      PREFIX pv: <http://ld.company.org/prod-vocab/>
+      PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+      SELECT DISTINCT ?result
+      WHERE {
+        ?service a pv:Service ;
+                 pv:name ?result ;
+                 pv:price ?price .
+        ?price pv:amount ?amount .
+      }
+      ORDER BY DESC(xsd:decimal(?amount)) ?result
+      LIMIT 1
+
+  - id: corp_011
+    language: en
+    question: "Which supplier provides Aluminum Dipole Breaker?"
+    expected_answers: ["Wilson-Callahan"]
+    gold_query: |
+      PREFIX pv: <http://ld.company.org/prod-vocab/>
+      SELECT DISTINCT ?result
+      WHERE {
+        ?product a pv:Hardware ;
+                 pv:name "Aluminum Dipole Breaker" ;
+                 pv:hasSupplier ?supplier .
+        ?supplier pv:name ?result .
+      }
+
+  - id: corp_012
+    language: en
+    question: "Which categories does Aluminum Breaker Capacitor Warp have?"
+    expected_answers:
+      - "Breaker"
+      - "Capacitor"
+      - "Warp"
+    gold_query: |
+      PREFIX pv: <http://ld.company.org/prod-vocab/>
+      SELECT DISTINCT ?result
+      WHERE {
+        ?product a pv:Hardware ;
+                 pv:name "Aluminum Breaker Capacitor Warp" ;
+                 pv:hasCategory ?cat .
+        ?cat pv:name ?result .
+      }
+
+  - id: corp_013
+    language: en
+    question: "How many hardware products are there?"
+    expected_answers: ["1000"]
+    gold_query: |
+      PREFIX pv: <http://ld.company.org/prod-vocab/>
+      SELECT (COUNT(DISTINCT ?product) AS ?result)
+      WHERE {
+        ?product a pv:Hardware .
+      }
+
+  - id: corp_014
+    language: en
+    question: "Is Baldwin Dirksen a member of the Marketing department?"
+    expected_answers: ["true"]
+    gold_query: |
+      PREFIX pv: <http://ld.company.org/prod-vocab/>
+      PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+      ASK WHERE {
+        ?emp a pv:Employee ;
+             pv:name "Baldwin Dirksen" ;
+             pv:memberOf ?dept .
+        ?dept a pv:Department ;
+              rdfs:label "Marketing" .
+      }
+
+  - id: corp_015
+    language: es
+    question: "¿En qué departamento está Baldwin Dirksen?"
+    expected_answers: ["Marketing"]
+    gold_query: |
+      PREFIX pv: <http://ld.company.org/prod-vocab/>
+      PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+      SELECT DISTINCT ?result
+      WHERE {
+        ?emp a pv:Employee ;
+             pv:name "Baldwin Dirksen" ;
+             pv:memberOf ?dept .
+        ?dept rdfs:label ?result .
+      }
+
+  - id: corp_016
+    language: es
+    question: "¿Quién es el gerente de Heinrich Hoch?"
+    expected_answers: ["Waldtraud Kuttner"]
+    gold_query: |
+      PREFIX pv: <http://ld.company.org/prod-vocab/>
+      SELECT DISTINCT ?result
+      WHERE {
+        ?emp a pv:Employee ;
+             pv:name "Heinrich Hoch" ;
+             pv:hasManager ?mgr .
+        ?mgr pv:name ?result .
+      }
+
+  - id: corp_017
+    language: en
+    question: "Who is the product manager of Aluminum Dipole Breaker?"
+    expected_answers: ["Lambert Faust"]
+    gold_query: |
+      PREFIX pv: <http://ld.company.org/prod-vocab/>
+      SELECT DISTINCT ?result
+      WHERE {
+        ?product a pv:Hardware ;
+                 pv:name "Aluminum Dipole Breaker" ;
+                 pv:hasProductManager ?mgr .
+        ?mgr pv:name ?result .
+      }
+
+  - id: corp_018
+    language: en
+    question: "How many hardware products belong to the Compensator category?"
+    expected_answers: ["110"]
+    gold_query: |
+      PREFIX pv: <http://ld.company.org/prod-vocab/>
+      SELECT (COUNT(DISTINCT ?product) AS ?result)
+      WHERE {
+        ?product a pv:Hardware ;
+                 pv:hasCategory ?cat .
+        ?cat pv:name "Compensator" .
+      }
+
+  - id: corp_019
+    language: en
+    question: "Is Baldwin Dirksen a member of the Engineering department?"
+    expected_answers: ["false"]
+    gold_query: |
+      PREFIX pv: <http://ld.company.org/prod-vocab/>
+      PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+      ASK WHERE {
+        ?emp a pv:Employee ;
+             pv:name "Baldwin Dirksen" ;
+             pv:memberOf ?dept .
+        ?dept a pv:Department ;
+              rdfs:label "Engineering" .
+      }

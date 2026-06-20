@@ -1,0 +1,38 @@
+request_timeout_sec: 20
+
+entity_top_k: 5
+relation_top_k: 3
+class_top_k: 3
+
+datasets:
+  "https://text2sparql.aksw.org/2026/corporate/":
+    endpoint_url: "http://127.0.0.1:8891/sparql"
+    kg_profile_path: "kg_profiles/corporate_2026.json"
+    mode: "corporate"
+    default_prefixes:
+      pv: "http://ld.company.org/prod-vocab/"
+      prodi: "http://ld.company.org/prod-instances/"
+      dbpedia: "http://dbpedia.org/resource/"
+      rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+      rdfs: "http://www.w3.org/2000/01/rdf-schema#"
+      xsd: "http://www.w3.org/2001/XMLSchema#"
+      wgs84: "http://www.w3.org/2003/01/geo/wgs84_pos#"
+      void: "http://rdfs.org/ns/void#"
+      owl: "http://www.w3.org/2002/07/owl#"
+      foaf: "http://xmlns.com/foaf/0.1/"
+
+  "https://text2sparql.aksw.org/2025/corporate/":
+    endpoint_url: "http://127.0.0.1:8891/sparql"
+    kg_profile_path: "kg_profiles/corporate_2026.json"
+    mode: "corporate"
+    default_prefixes:
+      pv: "http://ld.company.org/prod-vocab/"
+      prodi: "http://ld.company.org/prod-instances/"
+      dbpedia: "http://dbpedia.org/resource/"
+      rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+      rdfs: "http://www.w3.org/2000/01/rdf-schema#"
+      xsd: "http://www.w3.org/2001/XMLSchema#"
+      wgs84: "http://www.w3.org/2003/01/geo/wgs84_pos#"
+      void: "http://rdfs.org/ns/void#"
+      owl: "http://www.w3.org/2002/07/owl#"
+      foaf: "http://xmlns.com/foaf/0.1/"

@@ -1,0 +1,8 @@
+llm_backend: "openai"
+generation_model: "gpt-5-mini"
+judge_model: "gpt-5-mini"
+repair_model: "gpt-5-mini"
+
+temperature_generation: 0.0
+temperature_judges: 0.0
+temperature_repair: 0.0

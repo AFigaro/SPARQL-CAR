@@ -1,0 +1,7 @@
+request_timeout_sec: 60
+
+datasets:
+  "https://text2sparql.aksw.org/2026/dbpedia/":
+    endpoint_url: "https://dbpedia.org/sparql"
+  "https://text2sparql.aksw.org/2025/dbpedia/":
+    endpoint_url: "https://dbpedia.org/sparql"

@@ -1,0 +1,8 @@
+{
+  "entities": [],
+  "properties": [],
+  "classes": [],
+  "metadata": {
+    "note": "Minimal profile. Rebuild with `python scripts/build_corporate_profile.py` after downloading the corporate RDF files."
+  }
+}

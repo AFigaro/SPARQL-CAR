@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+runs/
+results/
+research_suite/results/
+data/corporate_2026/
+corporate_virtuoso_data/
+virtuoso_data/
+*.log
+*.pid
+

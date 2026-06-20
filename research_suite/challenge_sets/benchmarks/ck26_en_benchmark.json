@@ -1,0 +1,1047 @@
+{
+  "name": "ck26_en",
+  "dataset_id": "https://text2sparql.aksw.org/2026/corporate/",
+  "source_yaml": "omitted_in_public_export",
+  "samples": [
+    {
+      "id": "ck26:1-en",
+      "question": "Which department does Ms. Brant belong to?",
+      "language": "en",
+      "gold_query": "PREFIX pv: <http://ld.company.org/prod-vocab/>\nSELECT DISTINCT ?result\nWHERE\n{\n  <http://ld.company.org/prod-instances/empl-Karen.Brant%40company.org> pv:memberOf ?result .\n  ?result a pv:Department .\n}\n",
+      "source_question_id": 1,
+      "features": [
+        "SELECT"
+      ],
+      "classes": [
+        ":Department",
+        ":Employee"
+      ],
+      "properties": [
+        ":memberOf"
+      ]
+    },
+    {
+      "id": "ck26:2-en",
+      "question": "What's Baldwin Dirksen's phone number?",
+      "language": "en",
+      "gold_query": "PREFIX pv: <http://ld.company.org/prod-vocab/>\nSELECT DISTINCT ?result\nWHERE\n{\n  <http://ld.company.org/prod-instances/empl-Baldwin.Dirksen%40company.org> pv:phone ?result .\n}\n",
+      "source_question_id": 2,
+      "features": [
+        "SELECT"
+      ],
+      "classes": [
+        ":Employee"
+      ],
+      "properties": [
+        ":phone"
+      ]
+    },
+    {
+      "id": "ck26:3-en",
+      "question": "Who is Heinrich Hoch's manager?",
+      "language": "en",
+      "gold_query": "PREFIX pv: <http://ld.company.org/prod-vocab/>\nSELECT DISTINCT ?result\nWHERE\n{\n  <http://ld.company.org/prod-instances/empl-Heinrich.Hoch%40company.org> pv:hasManager ?result .\n}\n",
+      "source_question_id": 3,
+      "features": [
+        "SELECT"
+      ],
+      "classes": [
+        ":Employee",
+        ":Manager"
+      ],
+      "properties": [
+        ":hasManager"
+      ]
+    },
+    {
+      "id": "ck26:4-en",
+      "question": "Could you tell me Sabrina's email address from the Marketing department?",
+      "language": "en",
+      "gold_query": "PREFIX pv: <http://ld.company.org/prod-vocab/>\nSELECT DISTINCT ?result\nWHERE\n{\n  ?department pv:name \"Marketing\" .\n  ?person pv:memberOf ?department .\n  ?person pv:email ?result .\n  ?person pv:name ?name .\n  FILTER (CONTAINS(?name, \"Sabrina\"))\n}\n",
+      "source_question_id": 4,
+      "features": [
+        "SELECT"
+      ],
+      "classes": [
+        ":Department",
+        ":Employee"
+      ],
+      "properties": [
+        ":email",
+        ":memberOf",
+        ":name"
+      ]
+    },
+    {
+      "id": "ck26:5-en",
+      "question": "Who is knowledgeable about transistors?",
+      "language": "en",
+      "gold_query": "PREFIX pv: <http://ld.company.org/prod-vocab/>\nSELECT DISTINCT ?result\nWHERE\n{\n  ?result pv:areaOfExpertise <http://ld.company.org/prod-instances/prod-cat-Transistor> .\n}\n",
+      "source_question_id": 5,
+      "features": [
+        "SELECT"
+      ],
+      "classes": [
+        ":Employee",
+        ":ProductCategory"
+      ],
+      "properties": [
+        ":areaOfExpertise"
+      ]
+    },
+    {
+      "id": "ck26:6-en",
+      "question": "Who is our sensor specialist?",
+      "language": "en",
+      "gold_query": "PREFIX pv: <http://ld.company.org/prod-vocab/>\nSELECT DISTINCT ?result\nWHERE\n{\n  ?result pv:areaOfExpertise <http://ld.company.org/prod-instances/prod-cat-Sensor> .\n}\n",
+      "source_question_id": 6,
+      "features": [
+        "SELECT"
+      ],
+      "classes": [
+        ":Employee",
+        ":ProductCategory"
+      ],
+      "properties": [
+        ":areaOfExpertise"
+      ]
+    },
+    {
+      "id": "ck26:7-en",
+      "question": "Who heads the Data Services department?",
+      "language": "en",
+      "gold_query": "PREFIX pv: <http://ld.company.org/prod-vocab/>\nSELECT DISTINCT ?result\nWHERE\n{\n  ?person pv:memberOf <http://ld.company.org/prod-instances/dept-41622> .\n  ?person pv:hasManager ?result .\n}\n",
+      "source_question_id": 7,
+      "features": [
+        "SELECT"
+      ],
+      "classes": [
+        ":Department",
+        ":Manager",
+        ":Employee"
+      ],
+      "properties": [
+        ":memberOf",
+        ":hasManager"
+      ]
+    },
+    {
+      "id": "ck26:8-en",
+      "question": "Which department handles the Sensor Switch M558-2275045?",
+      "language": "en",
+      "gold_query": "PREFIX pv: <http://ld.company.org/prod-vocab/>\nSELECT DISTINCT ?result\nWHERE\n{\n  ?result pv:responsibleFor <http://ld.company.org/prod-instances/hw-M558-2275045> .\n}\n",
+      "source_question_id": 8,
+      "features": [
+        "SELECT"
+      ],
+      "classes": [
+        ":Department",
+        ":Hardware"
+      ],
+      "properties": [
+        ":responsibleFor"
+      ]
+    },
+    {
+      "id": "ck26:9-en",
+      "question": "How many different Sensor Switches do we offer?",
+      "language": "en",
+      "gold_query": "PREFIX pv: <http://ld.company.org/prod-vocab/>\nSELECT DISTINCT (COUNT(?resultR) as ?result)\nWHERE\n{\n  ?resultR pv:hasCategory <http://ld.company.org/prod-instances/prod-cat-Sensor> .\n  ?resultR pv:hasCategory <http://ld.company.org/prod-instances/prod-cat-Switch> .\n}\n",
+      "source_question_id": 9,
+      "features": [
+        "SELECT",
+        "COUNT"
+      ],
+      "classes": [
+        ":Hardware",
+        ":ProductCategory"
+      ],
+      "properties": [
+        ":hasCategory"
+      ]
+    },
+    {
+      "id": "ck26:10-en",
+      "question": "Who is the network expert in the marketing department?",
+      "language": "en",
+      "gold_query": "PREFIX pv: <http://ld.company.org/prod-vocab/>\nSELECT DISTINCT ?result\nWHERE\n{\n  ?employee pv:memberOf <http://ld.company.org/prod-instances/dept-85880> .\n  ?employee pv:areaOfExpertise <http://ld.company.org/prod-instances/prod-cat-Network> .\n  ?employee pv:name ?result .\n}\n",
+      "source_question_id": 10,
+      "features": [
+        "SELECT"
+      ],
+      "classes": [
+        ":Department",
+        ":ProductCategory",
+        ":Employee"
+      ],
+      "properties": [
+        ":memberOf",
+        ":areaOfExpertise",
+        ":name"
+      ]
+    },
+    {
+      "id": "ck26:11-en",
+      "question": "Which departments have transducer experts?",
+      "language": "en",
+      "gold_query": "PREFIX pv: <http://ld.company.org/prod-vocab/>\nSELECT DISTINCT ?result\nWHERE\n{\n  ?employee pv:memberOf ?result .\n  ?employee pv:areaOfExpertise <http://ld.company.org/prod-instances/prod-cat-Transducer> .\n}\n",
+      "source_question_id": 11,
+      "features": [
+        "SELECT"
+      ],
+      "classes": [
+        ":Department",
+        ":Employee"
+      ],
+      "properties": [
+        ":areaOfExpertise",
+        ":memberOf"
+      ]
+    },
+    {
+      "id": "ck26:12-en",
+      "question": "Which suppliers can deliver compensators?",
+      "language": "en",
+      "gold_query": "PREFIX pv: <http://ld.company.org/prod-vocab/>\nSELECT DISTINCT ?result\nWHERE\n{\n  ?hardware pv:hasSupplier ?result .\n  ?hardware pv:hasCategory <http://ld.company.org/prod-instances/prod-cat-Compensator> .\n}\n",
+      "source_question_id": 12,
+      "features": [
+        "SELECT"
+      ],
+      "classes": [
+        ":Hardware",
+        ":ProductCategory",
+        ":Supplier"
+      ],
+      "properties": [
+        ":hasSupplier",
+        ":hasCategory"
+      ]
+    },
+    {
+      "id": "ck26:13-en",
+      "question": "How many of our suppliers are based in France?",
+      "language": "en",
+      "gold_query": "PREFIX pv: <http://ld.company.org/prod-vocab/>\nSELECT (COUNT(DISTINCT ?supplier) as ?result)\nWHERE\n{\n  ?product pv:hasSupplier ?supplier .\n  ?supplier pv:addressCountry \"France\" .\n}\n",
+      "source_question_id": 13,
+      "features": [
+        "SELECT",
+        "COUNT"
+      ],
+      "classes": [
+        ":Supplier",
+        ":Product"
+      ],
+      "properties": [
+        ":hasSupplier",
+        ":addressCountry"
+      ]
+    },
+    {
+      "id": "ck26:14-en",
+      "question": "Which supplier in France provides compensators?",
+      "language": "en",
+      "gold_query": "PREFIX pv: <http://ld.company.org/prod-vocab/>\nSELECT DISTINCT ?result\nWHERE\n{\n  ?product pv:hasSupplier ?result .\n  ?product pv:hasCategory <http://ld.company.org/prod-instances/prod-cat-Compensator> .\n  ?result pv:addressCountry \"France\" .\n}\n",
+      "source_question_id": 14,
+      "features": [
+        "SELECT"
+      ],
+      "classes": [
+        ":Product",
+        ":ProductCategory",
+        ":Supplier"
+      ],
+      "properties": [
+        ":hasSupplier",
+        ":hasCategory",
+        ":addressCountry"
+      ]
+    },
+    {
+      "id": "ck26:15-en",
+      "question": "Which encoder is the most affordable from a French or German supplier?",
+      "language": "en",
+      "gold_query": "PREFIX pv: <http://ld.company.org/prod-vocab/>\nSELECT DISTINCT ?result\nWHERE\n{\n  ?result pv:hasCategory <http://ld.company.org/prod-instances/prod-cat-Encoder> .\n  ?result pv:price ?priceR .\n  ?priceR pv:amount ?price .\n  ?result pv:hasSupplier ?supplier .\n  ?supplier pv:addressCountry ?country .\n  FILTER ( (?country = \"France\") ||  (?country = \"Germany\") )\n}\nORDER BY ASC(?price)\nLIMIT 1\n",
+      "source_question_id": 15,
+      "features": [
+        "SELECT",
+        "ORDER",
+        "FILTER",
+        "LIMIT"
+      ],
+      "classes": [
+        ":Product",
+        ":ProductCategory",
+        ":Supplier",
+        ":Price"
+      ],
+      "properties": [
+        ":hasCategory",
+        ":price",
+        ":amount",
+        ":hasSupplier",
+        ":addressCountry"
+      ]
+    },
+    {
+      "id": "ck26:16-en",
+      "question": "Are there any suppliers we have in Toulouse?",
+      "language": "en",
+      "gold_query": "PREFIX pv: <http://ld.company.org/prod-vocab/>\nASK\nWHERE\n{\n  ?product pv:hasSupplier ?supplier .\n  ?supplier pv:addressLocality \"Toulouse\" .\n}\n",
+      "source_question_id": 16,
+      "features": [
+        "ASK"
+      ],
+      "classes": [
+        ":Product",
+        ":Supplier"
+      ],
+      "properties": [
+        ":hasSupplier",
+        ":addressLocality"
+      ]
+    },
+    {
+      "id": "ck26:17-en",
+      "question": "Who are our suppliers in Toulouse?",
+      "language": "en",
+      "gold_query": "PREFIX pv: <http://ld.company.org/prod-vocab/>\nSELECT DISTINCT ?result\nWHERE\n{\n  ?product pv:hasSupplier ?result .\n  ?result pv:addressLocality \"Toulouse\" .\n}\n",
+      "source_question_id": 17,
+      "features": [
+        "SELECT"
+      ],
+      "classes": [
+        ":Product",
+        ":Supplier"
+      ],
+      "properties": [
+        ":hasSupplier",
+        ":addressLocality"
+      ]
+    },
+    {
+      "id": "ck26:18-en",
+      "question": "Which oscillator do we offer at the lowest price?",
+      "language": "en",
+      "gold_query": "PREFIX pv: <http://ld.company.org/prod-vocab/>\nSELECT DISTINCT ?result\nWHERE\n{\n  ?result pv:hasCategory <http://ld.company.org/prod-instances/prod-cat-Oscillator> .\n  ?result pv:price ?priceR .\n  ?priceR pv:amount ?price .\n}\nORDER BY ASC(?price)\nLIMIT 1\n",
+      "source_question_id": 18,
+      "features": [
+        "SELECT",
+        "ORDER",
+        "LIMIT"
+      ],
+      "classes": [
+        ":Product",
+        ":ProductCategory",
+        ":Price"
+      ],
+      "properties": [
+        ":hasCategory",
+        ":price",
+        ":amount"
+      ]
+    },
+    {
+      "id": "ck26:19-en",
+      "question": "Which of our services is the most expensive?",
+      "language": "en",
+      "gold_query": "PREFIX pv: <http://ld.company.org/prod-vocab/>\nSELECT DISTINCT ?result\nWHERE\n{\n  ?result a pv:Service .\n  ?result pv:price ?priceR .\n  ?priceR pv:amount ?price .\n}\nORDER BY DESC(?price)\nLIMIT 1\n",
+      "source_question_id": 19,
+      "features": [
+        "SELECT",
+        "ORDER",
+        "LIMIT"
+      ],
+      "classes": [
+        ":Service",
+        ":Price"
+      ],
+      "properties": [
+        ":price",
+        ":amount"
+      ]
+    },
+    {
+      "id": "ck26:20-en",
+      "question": "Who oversees the most expensive service we offer?",
+      "language": "en",
+      "gold_query": "PREFIX pv: <http://ld.company.org/prod-vocab/>\nSELECT DISTINCT ?result\nWHERE\n{\n  ?service a pv:Service .\n  ?service pv:hasProductManager ?result .\n  ?service pv:price ?priceR .\n  ?priceR pv:amount ?price .\n}\nORDER BY DESC(?price)\nLIMIT 1\n",
+      "source_question_id": 20,
+      "features": [
+        "SELECT",
+        "ORDER",
+        "LIMIT"
+      ],
+      "classes": [
+        ":Service",
+        ":Price",
+        ":Employee"
+      ],
+      "properties": [
+        ":hasProductManager",
+        ":price",
+        ":amount"
+      ]
+    },
+    {
+      "id": "ck26:21-en",
+      "question": "Which coil is the heaviest while still fitting within a 15mm x 15mm base area?",
+      "language": "en",
+      "gold_query": "PREFIX pv: <http://ld.company.org/prod-vocab/>\nSELECT DISTINCT ?result\nWHERE\n{\n  ?result pv:hasCategory <http://ld.company.org/prod-instances/prod-cat-Coil> .\n  ?result pv:weight_g ?weight_g .\n  ?result pv:width_mm ?width_mm .\n  ?result pv:depth_mm ?depth_mm .\n  FILTER (?width_mm <= 15)\n  FILTER (?depth_mm <= 15)\n}\nORDER BY DESC(?weight_g)\nLIMIT 1\n",
+      "source_question_id": 21,
+      "features": [
+        "SELECT",
+        "ORDER",
+        "LIMIT"
+      ],
+      "classes": [
+        ":Product",
+        ":ProductCategory"
+      ],
+      "properties": [
+        ":hasCategory",
+        ":weight_g",
+        ":width_mm",
+        ":depth_mm"
+      ]
+    },
+    {
+      "id": "ck26:22-en",
+      "question": "Which products can be used with the U990 LCD Inductor?",
+      "language": "en",
+      "gold_query": "PREFIX pv: <http://ld.company.org/prod-vocab/>\nSELECT DISTINCT ?result\nWHERE\n{\n  <http://ld.company.org/prod-instances/hw-U990-5234138> pv:compatibleProduct ?result .\n}\n",
+      "source_question_id": 22,
+      "features": [
+        "SELECT"
+      ],
+      "classes": [
+        ":Product",
+        ":Hardware"
+      ],
+      "properties": [
+        ":compatibleProduct"
+      ]
+    },
+    {
+      "id": "ck26:23-en",
+      "question": "Which products from US suppliers are compatible with the U990 LCD inductor?",
+      "language": "en",
+      "gold_query": "PREFIX pv: <http://ld.company.org/prod-vocab/>\nSELECT DISTINCT ?result\nWHERE\n{\n  <http://ld.company.org/prod-instances/hw-U990-5234138> pv:compatibleProduct ?result .\n  ?result pv:hasSupplier ?supplier .\n  ?supplier pv:country <http://dbpedia.org/resource/United_States> .\n}\n",
+      "source_question_id": 23,
+      "features": [
+        "SELECT"
+      ],
+      "classes": [
+        ":Hardware",
+        ":Supplier"
+      ],
+      "properties": [
+        ":compatibleProduct",
+        ":hasSupplier",
+        ":country"
+      ]
+    },
+    {
+      "id": "ck26:24-en",
+      "question": "Which potentiometer has the smallest volume?",
+      "language": "en",
+      "gold_query": "PREFIX pv: <http://ld.company.org/prod-vocab/>\nSELECT DISTINCT ?result\nWHERE\n{\n  ?result pv:hasCategory <http://ld.company.org/prod-instances/prod-cat-Potentiometer> .\n  ?result pv:width_mm ?width_mm .\n  ?result pv:depth_mm ?depth_mm .\n  ?result pv:height_mm ?height_mm .\n  BIND(?width_mm * ?depth_mm * ?height_mm as ?volume)\n}\nORDER BY ASC(?volume)\nLIMIT 1\n",
+      "source_question_id": 24,
+      "features": [
+        "SELECT",
+        "ORDER",
+        "LIMIT",
+        "BIND"
+      ],
+      "classes": [
+        ":ProductCategory",
+        ":Product"
+      ],
+      "properties": [
+        ":hasCategory",
+        ":width_mm",
+        ":depth_mm",
+        ":height_mm"
+      ]
+    },
+    {
+      "id": "ck26:25-en",
+      "question": "Which coil has the greatest density?",
+      "language": "en",
+      "gold_query": "PREFIX pv: <http://ld.company.org/prod-vocab/>\nSELECT DISTINCT ?result\nWHERE\n{\n  ?result pv:hasCategory <http://ld.company.org/prod-instances/prod-cat-Coil> .\n  ?result pv:width_mm ?width_mm .\n  ?result pv:depth_mm ?depth_mm .\n  ?result pv:height_mm ?height_mm .\n  ?result pv:weight_g ?weight_g .\n  BIND(?width_mm * ?depth_mm * ?height_mm / 1000000000 AS ?volume_m3)\n  BIND(?weight_g / 1000 AS ?weight_kg)\n  FILTER(?volume_m3 > 0)\n  BIND(?weight_kg / ?volume_m3 AS ?density)\n}\nORDER BY DESC(?density)\nLIMIT 1\n",
+      "source_question_id": 25,
+      "features": [
+        "SELECT",
+        "ORDER",
+        "LIMIT",
+        "BIND"
+      ],
+      "classes": [
+        ":ProductCategory",
+        ":Product"
+      ],
+      "properties": [
+        ":hasCategory",
+        ":width_mm",
+        ":depth_mm",
+        ":height_mm",
+        ":weight_g"
+      ]
+    },
+    {
+      "id": "ck26:26-en",
+      "question": "Which cities are our US LCD suppliers located in?",
+      "language": "en",
+      "gold_query": "PREFIX pv: <http://ld.company.org/prod-vocab/>\nSELECT DISTINCT ?result\nWHERE\n{\n  ?product pv:hasCategory <http://ld.company.org/prod-instances/prod-cat-LCD> .\n  ?product pv:hasSupplier ?supplier .\n  ?supplier pv:country <http://dbpedia.org/resource/United_States> .\n  ?supplier pv:addressLocality ?result .\n}\n",
+      "source_question_id": 26,
+      "features": [
+        "SELECT"
+      ],
+      "classes": [
+        ":Supplier",
+        ":ProductCategory"
+      ],
+      "properties": [
+        ":hasCategory",
+        ":hasSupplier",
+        ":country",
+        ":addressLocality"
+      ]
+    },
+    {
+      "id": "ck26:27-en",
+      "question": "Could you provide a staff phone directory that includes the name, email, and phone number of every employee who doesn’t manage anyone, sorted alphabetically by name?",
+      "language": "en",
+      "gold_query": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX prodi: <http://ld.company.org/prod-instances/>\nPREFIX pv: <http://ld.company.org/prod-vocab/>\n\nSELECT ?empl ?name ?email ?phone\nWHERE {\n  ?emplClass rdfs:subClassOf* pv:Employee .\n  ?empl a ?emplClass ;\n      pv:name ?name ;\n      pv:email ?email .\n  OPTIONAL { ?empl pv:phone ?phone }\n  FILTER NOT EXISTS { [] pv:hasManager ?empl . }\n}\nORDER BY ?name\n",
+      "source_question_id": 27,
+      "features": [
+        "SELECT",
+        "OPTIONAL",
+        "EXISTS",
+        "ORDER",
+        "RESULT_ORDER_MATTERS"
+      ],
+      "classes": [
+        ":Employee"
+      ],
+      "properties": [
+        ":name",
+        ":email",
+        ":phone",
+        ":hasManager"
+      ]
+    },
+    {
+      "id": "ck26:28-en",
+      "question": "Is there a service that can handle a BOM containing parts sourced from Russia?",
+      "language": "en",
+      "gold_query": "PREFIX prodi: <http://ld.company.org/prod-instances/>\nPREFIX pv: <http://ld.company.org/prod-vocab/>\n\nASK\nWHERE {\n  { # all BOMs with parts from russia\n    SELECT ?bom\n    WHERE {\n      ?bom pv:hasBomPart ?bomPart .\n      ?bomPart pv:hasPart ?hw .\n      ?hw pv:hasSupplier ?suppl .\n      ?suppl pv:addressCountry ?country .\n      FILTER (CONTAINS(LCASE(?country), LCASE(\"Russia\")))\n    }\n  }\n\n  # services eligible for parts associated with these BOMs?\n  ?s a pv:Service .\n  ?s pv:eligibleFor ?hw .\n  ?bom pv:hasBomPart ?bomPart .\n  ?bomPart pv:hasPart ?hw .\n}\n",
+      "source_question_id": 28,
+      "features": [
+        "ASK",
+        "FILTER",
+        "SUBSELECT"
+      ],
+      "classes": [
+        ":Service",
+        ":BillOfMaterial",
+        ":BomPart",
+        ":Supplier",
+        ":Hardware"
+      ],
+      "properties": [
+        ":hasBomPart",
+        ":hasPart",
+        ":hasSupplier",
+        ":addressCountry",
+        ":eligibleFor"
+      ]
+    },
+    {
+      "id": "ck26:29-en",
+      "question": "Which suppliers—including their name, country, and price—provide the hardware items that rank from the 6th to the 10th most expensive?",
+      "language": "en",
+      "gold_query": "PREFIX prodi: <http://ld.company.org/prod-instances/>\nPREFIX pv: <http://ld.company.org/prod-vocab/>\n\nSELECT ?name ?country ?price\nWHERE {\n  ?sup a pv:Supplier ;\n    pv:addressCountry ?country ;\n  pv:name ?name .\n  ?hw a pv:Hardware ;\n  pv:price/pv:amount ?price ;\n    pv:price/pv:currency \"EUR\" ;\n    pv:hasSupplier ?sup .\n}\nORDER BY DESC(?price)\nLIMIT 5 OFFSET 10\n",
+      "source_question_id": 29,
+      "features": [
+        "SELECT",
+        "ORDER",
+        "LIMIT",
+        "OFFSET"
+      ],
+      "classes": [
+        ":Supplier",
+        ":Hardware",
+        ":Price"
+      ],
+      "properties": [
+        ":name",
+        ":hasSupplier",
+        ":amount",
+        ":currency",
+        ":addressCountry"
+      ]
+    },
+    {
+      "id": "ck26:30-en",
+      "question": "Which departments have more than five employees, and could you list each department's name together with its employee count?",
+      "language": "en",
+      "gold_query": "PREFIX prodi: <http://ld.company.org/prod-instances/>\nPREFIX pv: <http://ld.company.org/prod-vocab/>\n\nSELECT ?name (COUNT(?emp) AS ?numEmployees)\nWHERE {\n  ?dept a pv:Department ;\n    pv:name ?name .\n  ?emp a pv:Employee ;\n    pv:memberOf ?dept .\n}\nGROUP BY ?depty ?name\nHAVING (COUNT(?emp) > 5)\n",
+      "source_question_id": 30,
+      "features": [
+        "SELECT",
+        "GROUP",
+        "COUNT",
+        "HAVING"
+      ],
+      "classes": [
+        ":Department",
+        ":Employee"
+      ],
+      "properties": [
+        ":name",
+        ":memberOf"
+      ]
+    },
+    {
+      "id": "ck26:31-en",
+      "question": "For each product category, which hardware item is the lightest and which is the heaviest?",
+      "language": "en",
+      "gold_query": "PREFIX prodi: <http://ld.company.org/prod-instances/>\nPREFIX pv: <http://ld.company.org/prod-vocab/>\n\nSELECT ?cat (MIN(?w) AS ?minWeight) (MAX(?w) AS ?maxWeight)\nWHERE {\n  ?catItem a pv:ProductCategory ;\n    pv:name ?cat .\n  ?hw a pv:Hardware ;\n    pv:hasCategory ?catItem ;\n    pv:weight_g ?w .\n}\nGROUP BY ?cat\n",
+      "source_question_id": 31,
+      "features": [
+        "SELECT",
+        "GROUP",
+        "MIN",
+        "MAX"
+      ],
+      "classes": [
+        ":ProductCategory",
+        ":Hardware"
+      ],
+      "properties": [
+        ":hasCategory",
+        ":weight_g",
+        ":name"
+      ]
+    },
+    {
+      "id": "ck26:32-en",
+      "question": "What is the average price in euros of each supplier's products, rounded to a reasonable amount?",
+      "language": "en",
+      "gold_query": "PREFIX prodi: <http://ld.company.org/prod-instances/>\nPREFIX pv: <http://ld.company.org/prod-vocab/>\n\nSELECT ?name (ROUND(AVG(?amt) * 100) / 100 AS ?avgEur) WHERE {\n  ?sup a pv:Supplier ;\n    pv:name ?name .\n  ?hw pv:hasSupplier ?sup ;\n    pv:price/pv:amount ?amt ;\n    pv:price/pv:currency \"EUR\" .\n}\nGROUP BY ?sup ?name\n",
+      "source_question_id": 32,
+      "features": [
+        "SELECT",
+        "GROUP",
+        "AVG",
+        "ROUND"
+      ],
+      "classes": [
+        ":Supplier",
+        ":Price",
+        ":Hardware"
+      ],
+      "properties": [
+        ":price",
+        ":amount",
+        ":currency",
+        ":hasSupplier",
+        ":name"
+      ]
+    },
+    {
+      "id": "ck26:33-en",
+      "question": "Do any departments lack an assigned manager?",
+      "language": "en",
+      "gold_query": "PREFIX prodi: <http://ld.company.org/prod-instances/>\nPREFIX pv: <http://ld.company.org/prod-vocab/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nASK\nWHERE {\n  ?dept a pv:Department .\n  FILTER NOT EXISTS {\n    ?m pv:memberOf ?dept .\n    ?m a pv:Manager .\n  }\n}\n",
+      "source_question_id": 33,
+      "features": [
+        "ASK",
+        "EXISTS"
+      ],
+      "classes": [
+        ":Department",
+        ":Manager"
+      ],
+      "properties": [
+        ":memberOf"
+      ]
+    },
+    {
+      "id": "ck26:34-en",
+      "question": "I need to refresh my supplier contact list by collecting each supplier's name along with their full address information.",
+      "language": "en",
+      "gold_query": "PREFIX prodi: <http://ld.company.org/prod-instances/>\nPREFIX pv: <http://ld.company.org/prod-vocab/>\n\nSELECT ?name ?locality ?ccode ?country\nWHERE {\n  ?sup a pv:Supplier ;\n    pv:name ?name .\n  OPTIONAL { ?sup pv:addressLocality ?locality . }\n  OPTIONAL { ?sup pv:addressCountryCode ?ccode . }\n  OPTIONAL { ?sup pv:addressCountry ?country . }\n}\n",
+      "source_question_id": 34,
+      "features": [
+        "SELECT",
+        "OPTIONAL"
+      ],
+      "classes": [
+        ":Supplier"
+      ],
+      "properties": [
+        ":name",
+        ":addressLocality",
+        ":addressCountryCode",
+        ":addressCountry"
+      ]
+    },
+    {
+      "id": "ck26:35-en",
+      "question": "For each product, could you list the other products it's compatible with and show the price differences between them?",
+      "language": "en",
+      "gold_query": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX prodi: <http://ld.company.org/prod-instances/>\nPREFIX pv:    <http://ld.company.org/prod-vocab/>\n\nSELECT ?prod ?compatible (?prodAmount - ?compatibleAmount AS ?priceDiff)\nWHERE {\n  ?prodClass rdfs:subClassOf* pv:Product .\n  ?prod a ?prodClass ;\n    pv:compatibleProduct ?compatible .\n  ?prod pv:price/pv:amount ?prodAmount ;\n    pv:price/pv:currency \"EUR\" .\n  ?compatible pv:price/pv:amount ?compatibleAmount ;\n    pv:price/pv:currency \"EUR\" .\n}\n",
+      "source_question_id": 35,
+      "features": [
+        "SELECT"
+      ],
+      "classes": [
+        ":Product",
+        ":Price"
+      ],
+      "properties": [
+        ":compatibleProduct",
+        ":amount",
+        ":price",
+        ":currency",
+        "rdfs:subClassOf"
+      ]
+    },
+    {
+      "id": "ck26:36-en",
+      "question": "Which product area is most relevant, and what are the top three associated skills?",
+      "language": "en",
+      "gold_query": "PREFIX prodi: <http://ld.company.org/prod-instances/>\nPREFIX pv: <http://ld.company.org/prod-vocab/>\n\nSELECT ?cat ?name\nWHERE {\n  ?hw a pv:Hardware ;\n    pv:hasCategory ?cat .\n  ?cat pv:name ?name .\n}\nGROUP BY ?cat ?name\nORDER BY DESC(COUNT(*))\nLIMIT 3\n",
+      "source_question_id": 36,
+      "features": [
+        "SELECT",
+        "GROUP",
+        "COUNT",
+        "ORDER",
+        "LIMIT"
+      ],
+      "classes": [
+        ":Hardware",
+        ":ProductCategory"
+      ],
+      "properties": [
+        ":name",
+        ":hasCategory"
+      ]
+    },
+    {
+      "id": "ck26:37-en",
+      "question": "For each bill of materials, show the count of parts and the total material quantity, but display only those BOMs with more than 600 items, sorted in descending order.",
+      "language": "en",
+      "gold_query": "PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX prodi: <http://ld.company.org/prod-instances/>\nPREFIX pv: <http://ld.company.org/prod-vocab/>\n\nSELECT ?bom (COUNT(?part) AS ?partCount) (SUM(?qty) AS ?totalQty)\nWHERE {\n  ?bom a pv:BillOfMaterial ;\n    pv:hasBomPart ?part .\n  ?part pv:quantity ?qty_ .\n  BIND(xsd:int(?qty_) AS ?qty)\n}\nGROUP BY ?bom\nHAVING (SUM(?qty) > 600)\nORDER BY DESC(SUM(?qty))\n",
+      "source_question_id": 37,
+      "features": [
+        "SELECT",
+        "GROUP",
+        "ORDER",
+        "RESULT_ORDER_MATTERS",
+        "COUNT",
+        "SUM",
+        "HAVING",
+        "BIND"
+      ],
+      "classes": [
+        ":BillOfMaterial",
+        ":BomPart"
+      ],
+      "properties": [
+        ":hasBomPart",
+        ":quantity"
+      ]
+    },
+    {
+      "id": "ck26:38-en",
+      "question": "Could you give me an updated contact list that includes each employee's name, email, phone number, department, and direct manager?",
+      "language": "en",
+      "gold_query": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX prodi: <http://ld.company.org/prod-instances/>\nPREFIX pv: <http://ld.company.org/prod-vocab/>\n\nSELECT ?name ?email ?phone ?dept ?manager\nWHERE {\n  ?agentClass rdfs:subClassOf* pv:Agent .\n  ?empl a ?agentClass ;\n    pv:name ?name .\n  OPTIONAL { ?empl pv:email ?email . }\n  OPTIONAL { ?empl pv:phone ?phone . }\n  OPTIONAL { ?empl pv:memberOf/pv:name ?dept . }\n  OPTIONAL { ?empl pv:hasManager/pv:name ?manager . }\n}\n",
+      "source_question_id": 38,
+      "features": [
+        "SELECT",
+        "OPTIONAL"
+      ],
+      "classes": [
+        ":Agent",
+        ":Employee",
+        ":Manager",
+        ":Department"
+      ],
+      "properties": [
+        ":name",
+        ":email",
+        ":phone",
+        ":hasManager",
+        ":memberOf",
+        "rdfs:subClassOf"
+      ]
+    },
+    {
+      "id": "ck26:39-en",
+      "question": "Can you list the dimensions of hardware items that are wider than they are tall and have a depth under 50 mm?",
+      "language": "en",
+      "gold_query": "PREFIX prodi: <http://ld.company.org/prod-instances/>\nPREFIX pv: <http://ld.company.org/prod-vocab/>\n\nSELECT ?hw ?width ?height ?depth\nWHERE {\n  ?hw a pv:Hardware ;\n    pv:width_mm ?width ;\n    pv:height_mm ?height ;\n    pv:depth_mm ?depth .\n  FILTER (?width > ?height && ?depth < 50)\n}\n",
+      "source_question_id": 39,
+      "features": [
+        "SELECT",
+        "FILTER"
+      ],
+      "classes": [
+        ":Hardware"
+      ],
+      "properties": [
+        ":width_mm",
+        ":height_mm",
+        ":depth_mm"
+      ]
+    },
+    {
+      "id": "ck26:40-en",
+      "question": "Could you list the IDs and names of hardware items that don't have an active product manager?",
+      "language": "en",
+      "gold_query": "PREFIX prodi: <http://ld.company.org/prod-instances/>\nPREFIX pv: <http://ld.company.org/prod-vocab/>\n\nSELECT ?hw ?id ?name\nWHERE {\n  ?hw a pv:Hardware ;\n    pv:id ?id ;\n    pv:name ?name .\n  FILTER NOT EXISTS { ?hw pv:hasProductManager/pv:name [] . }\n}\n",
+      "source_question_id": 40,
+      "features": [
+        "SELECT",
+        "EXISTS"
+      ],
+      "classes": [
+        ":Hardware",
+        ":Agent"
+      ],
+      "properties": [
+        ":id",
+        ":name",
+        ":hasProductManager"
+      ]
+    },
+    {
+      "id": "ck26:41-en",
+      "question": "What share of each manager's overall team works in the same department as the manager?",
+      "language": "en",
+      "gold_query": "PREFIX prodi: <http://ld.company.org/prod-instances/>\nPREFIX pv: <http://ld.company.org/prod-vocab/>\n\nSELECT ?m ?name (?deptTeam / ?fullteam * 100 AS ?pct)\nWHERE {\n\n  ?m pv:name ?name .\n\n  { # full team\n    SELECT ?m (COUNT(*) AS ?fullteam) WHERE {\n      ?e pv:hasManager ?m .\n    } GROUP BY ?m\n  }\n\n  { # team in same dept\n    SELECT ?m (COUNT(*) AS ?deptTeam) WHERE {\n      ?m pv:memberOf ?dept .\n      ?e pv:hasManager ?m .\n      ?e pv:memberOf ?dept .\n    } GROUP BY ?m\n  }\n}\n",
+      "source_question_id": 41,
+      "features": [
+        "SELECT",
+        "SUBSELECT",
+        "GROUP",
+        "COUNT"
+      ],
+      "classes": [
+        ":Manager",
+        ":Agent",
+        ":Department"
+      ],
+      "properties": [
+        ":hasManager",
+        ":name",
+        ":memberOf"
+      ]
+    },
+    {
+      "id": "ck26:42-en",
+      "question": "Which bill of materials has the highest average unit cost for its hardware components, and what is that average?",
+      "language": "en",
+      "gold_query": "PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX prodi: <http://ld.company.org/prod-instances/>\nPREFIX pv: <http://ld.company.org/prod-vocab/>\n\nSELECT ?bom (ROUND(AVG(?spst / ?sq) * 100) / 100 AS ?avgUnitCost)\nWHERE {\n  {\n    SELECT ?bom (SUM(?partSubTotal) AS ?spst) (SUM(xsd:int(?quant)) AS ?sq)\n    WHERE {\n      ?bom a pv:BillOfMaterial ;\n        pv:hasBomPart ?part .\n      ?part pv:quantity ?quant .\n      ?part pv:hasPart/pv:price/pv:amount ?amount .\n      ?part pv:hasPart/pv:price/pv:currency \"EUR\" .\n      BIND(xsd:int(?quant) * ?amount AS ?partSubTotal)\n    }\n    GROUP BY ?bom\n  }\n}\nGROUP BY ?bom\nORDER BY DESC(ROUND(AVG(?spst / ?sq) * 100) / 100)\nLIMIT 1\n",
+      "source_question_id": 42,
+      "features": [
+        "SELECT",
+        "SUBSELECT",
+        "GROUP",
+        "AVG",
+        "SUM",
+        "ROUND",
+        "ORDER",
+        "BIND",
+        "LIMIT"
+      ],
+      "classes": [
+        ":BillOfMaterial",
+        ":Hardware",
+        ":BomPart",
+        ":Price"
+      ],
+      "properties": [
+        ":hasBomPart",
+        ":quantity",
+        ":hasPart",
+        ":price",
+        ":amount",
+        ":currency"
+      ]
+    },
+    {
+      "id": "ck26:43-en",
+      "question": "Could you list any product compatibility cycles—instances where product A states it's compatible with product B and product B likewise lists product A as compatible?",
+      "language": "en",
+      "gold_query": "PREFIX pv: <http://ld.company.org/prod-vocab/>\n\nSELECT ?a ?b\nWHERE {\n  ?a pv:compatibleProduct ?b .\n  FILTER (STR(?a) < STR(?b))\n}\n",
+      "source_question_id": 43,
+      "features": [
+        "SELECT",
+        "FILTER"
+      ],
+      "classes": [
+        ":Hardware"
+      ],
+      "properties": [
+        ":compatibleProduct"
+      ]
+    },
+    {
+      "id": "ck26:44-en",
+      "question": "Which hardware items fall within the top 10% of widths, and what are their IDs, names, and width measurements?",
+      "language": "en",
+      "gold_query": "PREFIX pv: <http://ld.company.org/prod-vocab/>\n\nSELECT ?id ?name ?width\nWHERE {\n  { # get min-max range\n    SELECT (MIN(?width) AS ?minW) (MAX(?width) AS ?maxW)\n    WHERE {\n      ?hw a pv:Hardware ;\n        pv:width_mm ?width .\n    }\n  }\n\n  # get 90. percentile\n  BIND(?minW + (0.9 * (?maxW - ?minW)) AS ?pct90)\n\n  ?hw a pv:Hardware ;\n    pv:id ?id ;\n    pv:name ?name ;\n    pv:width_mm ?width .\n\n  FILTER(?width >= ?pct90)\n}\nORDER BY DESC(?width)\n",
+      "source_question_id": 44,
+      "features": [
+        "SELECT",
+        "FILTER",
+        "SUBSELECT",
+        "BIND",
+        "MIN",
+        "MAX"
+      ],
+      "classes": [
+        ":Hardware"
+      ],
+      "properties": [
+        ":compatibleProduct",
+        ":width_mm",
+        ":id",
+        ":name"
+      ]
+    },
+    {
+      "id": "ck26:45-en",
+      "question": "Which supplier provides the most reliable inductors?",
+      "language": "en",
+      "gold_query": "PREFIX pv: <http://ld.company.org/prod-vocab/>\nSELECT DISTINCT ?result\nWHERE\n{\n  ?hardware pv:hasCategory <http://ld.company.org/prod-instances/prod-cat-Inductor> .\n  ?hardware pv:reliabilityIndex ?reliabilityIndex .\n  ?hardware pv:hasSupplier ?result .\n}\nORDER BY DESC(?reliabilityIndex)\nLIMIT 1\n",
+      "source_question_id": 45,
+      "features": [
+        "SELECT",
+        "ORDER",
+        "LIMIT"
+      ],
+      "classes": [
+        ":Hardware",
+        ":Supplier",
+        ":ProductCategory"
+      ],
+      "properties": [
+        ":hasCategory",
+        ":reliabilityIndex",
+        ":hasSupplier"
+      ]
+    },
+    {
+      "id": "ck26:46-en",
+      "question": "Which five suppliers have the highest average reliability across their products?",
+      "language": "en",
+      "gold_query": "PREFIX pv: <http://ld.company.org/prod-vocab/>\nSELECT DISTINCT ?result (AVG(?reliabilityIndex) AS ?averageReliabilityIndex)\nWHERE\n{\n  ?hardware pv:reliabilityIndex ?reliabilityIndex .\n  ?hardware pv:hasSupplier ?result .\n}\nGROUP BY ?result\nORDER BY DESC(?averageReliabilityIndex)\nLIMIT 5\n",
+      "source_question_id": 46,
+      "features": [
+        "SELECT",
+        "GROUP",
+        "AVG",
+        "ORDER",
+        "LIMIT"
+      ],
+      "classes": [
+        ":Supplier",
+        ":Product"
+      ],
+      "properties": [
+        ":reliabilityIndex",
+        ":hasSupplier"
+      ]
+    },
+    {
+      "id": "ck26:47-en",
+      "question": "Which countries supply the BOM parts for our SkySync MechWave?",
+      "language": "en",
+      "gold_query": "PREFIX pv: <http://ld.company.org/prod-vocab/>\nSELECT DISTINCT ?result\nWHERE\n{\n  <http://ld.company.org/prod-instances/bom-17> pv:hasBomPart ?bomPart .\n  ?bomPart pv:hasPart ?product .\n  ?product pv:hasSupplier ?supplier .\n  ?supplier pv:country ?result\n}\n",
+      "source_question_id": 47,
+      "features": [
+        "SELECT"
+      ],
+      "classes": [
+        ":BillOfMaterial",
+        ":BomPart",
+        ":Product",
+        ":Supplier"
+      ],
+      "properties": [
+        ":hasBomPart",
+        ":hasPart",
+        ":hasSupplier",
+        ":country"
+      ]
+    },
+    {
+      "id": "ck26:48-en",
+      "question": "Please list all BOMs that include at least one part supplied by a Polish vendor.",
+      "language": "en",
+      "gold_query": "PREFIX pv: <http://ld.company.org/prod-vocab/>\nSELECT DISTINCT ?result\nWHERE\n{\n  ?result a pv:BillOfMaterial .\n  ?result pv:hasBomPart ?bomPart .\n  ?bomPart pv:hasPart ?product .\n  ?product pv:hasSupplier ?supplier .\n  ?supplier pv:country <http://dbpedia.org/resource/Poland> .\n}\n",
+      "source_question_id": 48,
+      "features": [
+        "SELECT"
+      ],
+      "classes": [
+        ":BillOfMaterial",
+        ":BomPart",
+        ":Product",
+        ":Supplier"
+      ],
+      "properties": [
+        ":hasBomPart",
+        ":hasPart",
+        ":hasSupplier",
+        ":country"
+      ]
+    },
+    {
+      "id": "ck26:49-en",
+      "question": "How many suppliers can provide alternative compatible products for the K367 Strain Encoder?",
+      "language": "en",
+      "gold_query": "PREFIX pv: <http://ld.company.org/prod-vocab/>\nSELECT DISTINCT (COUNT(?supplier) AS ?result)\nWHERE\n{\n  <http://ld.company.org/prod-instances/hw-K367-1320550> pv:compatibleProduct ?alternative .\n  ?alternative pv:hasSupplier ?supplier .\n}\n",
+      "source_question_id": 49,
+      "features": [
+        "SELECT",
+        "COUNT"
+      ],
+      "classes": [
+        ":Product",
+        ":Supplier"
+      ],
+      "properties": [
+        ":compatibleProduct",
+        ":hasSupplier"
+      ]
+    },
+    {
+      "id": "ck26:50-en",
+      "question": "Which department is responsible for the most products, and how many products is that?",
+      "language": "en",
+      "gold_query": "PREFIX pv: <http://ld.company.org/prod-vocab/>\nSELECT DISTINCT ?result (COUNT(?result) AS ?count)\nWHERE\n{\n  ?result pv:responsibleFor ?product .\n}\nGROUP BY ?result\nORDER BY DESC(?count)\nLIMIT 1\n",
+      "source_question_id": 50,
+      "features": [
+        "SELECT",
+        "GROUP",
+        "COUNT",
+        "ORDER",
+        "LIMIT"
+      ],
+      "classes": [
+        ":Department",
+        ":Product"
+      ],
+      "properties": [
+        ":responsibleFor"
+      ]
+    }
+  ]
+}
